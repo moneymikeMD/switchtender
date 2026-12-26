@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/moneymikeMD/switchtender/compare/v1.11.0...v1.12.0) (2026-12-26)
+
+
+### Features
+
+* default the shadow track-work model to subq ([#88](https://github.com/moneymikeMD/switchtender/issues/88)) ([2331194](https://github.com/moneymikeMD/switchtender/commit/233119405c996c16a02d610df71a0bc63a91229e))
+
 ## [1.11.0](https://github.com/moneymikeMD/switchtender/compare/v1.10.0...v1.11.0) (2026-11-08)
 
 
