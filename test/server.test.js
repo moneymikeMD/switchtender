@@ -778,7 +778,8 @@ test('/ride/cancel takes the ride token in place of the key (CMB-152); a wrong t
   assert.ok(!(await fix.text()).includes(token));
 
   assert.equal((await fetch(`${base}/ride/cancel?leg=am&reason=off`, { method: 'POST' })).status, 401);
-  assert.equal((await fetch(`${base}/ride/cancel?leg=am&reason=off&token=${token.slice(0, -1)}x`, { method: 'POST' })).status, 401);
+  const wrongToken = token.slice(0, -1) + (token.endsWith('x') ? 'y' : 'x');
+  assert.equal((await fetch(`${base}/ride/cancel?leg=am&reason=off&token=${wrongToken}`, { method: 'POST' })).status, 401);
   assert.equal((await fetch(`${base}/ride/cancel?leg=am&reason=off&token=short`, { method: 'POST' })).status, 401);
   assert.equal(store.objects.get('rides/2026-10-21-am.json').ride.cancel, null);
   // The token is no key: it opens nothing but a cancel of its own ride.
