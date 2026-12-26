@@ -100,7 +100,7 @@ spoken text changes. All three variables are read at call time and never logged.
 | --- | --- |
 | `TRACKWORK_MODEL_URL` | Gateway base URL; the request is `POST <url>/v1/systemone`. Unset means the model is not consulted: no request, columns empty. |
 | `TRACKWORK_MODEL_KEY` | Bearer key for the gateway. |
-| `TRACKWORK_MODEL` | Model name. Default `jev`. |
+| `TRACKWORK_MODEL` | Model name. Default `subq`. A model may require `instructions` on each question; the request always sends it. |
 
 The gateway resolves only on the home LAN, so Cloud Run cannot reach it today. These variables are not in `scripts/deploy-cloud-run.sh` or Secret Manager; how production reaches the gateway is an open
 owner decision.

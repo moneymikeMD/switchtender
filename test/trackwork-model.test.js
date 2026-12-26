@@ -7,6 +7,7 @@ import { shadowTrackwork, DEFAULT_MODEL, MAX_MODEL_WINDOWS } from '../src/trackw
 import { fetchTrackwork } from '../src/trackwork.js';
 import { PENALTY_TRACK_WORK } from '../src/verdict.js';
 
+// Captured from jev; the answer shape is the same for subq.
 const CAPTURED = {
   model: 'jev-1.14.0',
   answers: { affects: { type: 'choice', choice: 'no', confidence: 0.16, probabilities: { yes: 0.42, no: 0.58 } } },
@@ -41,6 +42,8 @@ test('the request carries the key in the header, the model and the yes/no questi
   assert.match(body.state, /inbound, from Park Lot to Downtown/);
   assert.deepEqual(Object.keys(body.questions.affects.criteria), ['yes', 'no']);
   assert.equal(body.questions.affects.type, 'choice');
+  assert.equal(typeof body.questions.affects.instructions, 'string');
+  assert.ok(body.questions.affects.instructions.length > 0);
   assert.ok(!init.body.includes('secret-key-123'));
   assert.ok(!url.includes('secret-key-123'));
 });

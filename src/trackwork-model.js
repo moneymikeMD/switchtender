@@ -7,10 +7,12 @@
 
 import { PENALTY_TRACK_WORK } from './verdict.js';
 
-export const DEFAULT_MODEL = 'jev';
+export const DEFAULT_MODEL = 'subq';
 
 /** Most windows asked about per run; a window past the cap counts as a failed answer. */
 export const MAX_MODEL_WINDOWS = 8;
+
+const INSTRUCTIONS = "Decide whether the Metro notice changes train service on the rider's stretch in the rider's direction of travel.";
 
 const CRITERIA = {
   yes: 'The notice means trains are slowed, single-tracked, shuttled or replaced by buses on the rider stretch, in the rider direction of travel.',
@@ -33,7 +35,11 @@ async function ask(window, trip, { url, key, model, fetchImpl, signal }) {
     response = await fetchImpl(`${url.replace(/\/+$/, '')}/v1/systemone`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, state: stateFor(window, trip), questions: { affects: { type: 'choice', criteria: CRITERIA } } }),
+      body: JSON.stringify({
+        model,
+        state: stateFor(window, trip),
+        questions: { affects: { type: 'choice', instructions: INSTRUCTIONS, criteria: CRITERIA } },
+      }),
       signal,
     });
   } catch (cause) {
